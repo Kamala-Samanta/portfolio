@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Nunito', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --color-night: #151321;
+  --color-panel: #1c192b;
+  --color-card: #242036;
+  --color-raised: #2c2742;
+  --color-ink: #f8f5ff;
+  --color-copy: #c2bbd5;
+  --color-muted: #a9a0be;
+  --color-lavender: #d4c5ff;
+  --color-violet: #b69cff;
+  --color-pink: #f5b8d0;
+  --color-blue: #a9d2ff;
+  --color-mint: #a9e8cd;
+  --color-sun: #ffe59a;
+  --color-line: #bea5ff26;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-twinkle: twinkle 4s ease-in-out infinite;
+  --animate-enter: enter .65s ease-out both;
+  @keyframes float { 50% { transform: translateY(-8px); } }
+  @keyframes twinkle { 50% { opacity: .48; } }
+  @keyframes enter { from { opacity: .25; transform: translateY(15px); } }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body { @apply bg-night font-sans text-ink; }
+  h1, h2, h3 { @apply font-display; }
+  ::selection { @apply bg-violet text-night; }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "description": "Explore Kamala Samanta’s developer portfolio to discover her projects, skills, learning journey, and ways to connect about software and collaboration.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
